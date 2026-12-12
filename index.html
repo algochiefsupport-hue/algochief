@@ -194,6 +194,56 @@ function loadAndPlayVideo(type, embedUrl) {
   setTimeout(function() { iframe.src = playUrl; }, 0);
 }
 
+// Generic small video-box loader (3-up tutorials, click to play only)
+function loadVideoBox(facade) {
+  if (!facade || facade.getAttribute('data-loaded') === '1') return;
+  facade.setAttribute('data-loaded', '1');
+  var wrap = facade.closest('.video-responsive-wrap');
+  if (!wrap) return;
+  var container = wrap.querySelector('.video-box-container');
+  if (!container) return;
+  var embedUrl = facade.getAttribute('data-embed');
+  if (!embedUrl) return;
+
+  var wrapHeight = wrap.offsetHeight;
+  if (wrapHeight > 0) {
+    wrap.style.minHeight = wrapHeight + 'px';
+  }
+
+  facade.style.pointerEvents = 'none';
+  facade.innerHTML = '<div class="video-facade-loading"><div class="video-spinner"></div><div>Loading Video...</div></div>';
+
+  var iframe = document.createElement('iframe');
+  var playUrl = embedUrl + (embedUrl.indexOf('?') === -1 ? '?autoplay=1' : '&autoplay=1');
+  iframe.title = facade.getAttribute('data-title') || 'Automation Video Tutorial';
+  iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; accelerometer; gyroscope';
+  iframe.allowFullscreen = true;
+  iframe.setAttribute('webkitallowfullscreen', 'true');
+  iframe.setAttribute('mozallowfullscreen', 'true');
+  iframe.setAttribute('playsinline', 'true');
+  iframe.setAttribute('scrolling', 'no');
+  iframe.style.cssText = 'width:100%;height:100%;border:0;position:absolute;top:0;left:0;display:block;';
+
+  iframe.onload = function() {
+    facade.style.transition = 'opacity 0.3s ease';
+    facade.style.opacity = '0';
+    setTimeout(function() { facade.style.display = 'none'; }, 320);
+    wrap.style.minHeight = '';
+  };
+
+  setTimeout(function() {
+    if (facade && facade.style.display !== 'none') {
+      facade.style.opacity = '0';
+      setTimeout(function() { facade.style.display = 'none'; }, 320);
+    }
+  }, 5000);
+
+  container.innerHTML = '';
+  container.style.cssText = 'width:100%;height:100%;display:block;position:absolute;top:0;left:0;';
+  container.appendChild(iframe);
+  setTimeout(function() { iframe.src = playUrl; }, 0);
+}
+
 // Watch DOM streaming to fulfill pending page switches as elements arrive
 var pendingPageWatcher = setInterval(function() {
   if (pendingPageId) {
@@ -1971,6 +2021,20 @@ a:not([href]), a[role="button"], [data-action-href] {
 @keyframes vidSpin {
   to { transform: rotate(360deg); }
 }
+
+/* ── 3-UP SMALL VIDEO BOXES ── */
+.auto-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+@media(max-width:820px){.auto-video-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.auto-video-grid{grid-template-columns:1fr}}
+.auto-video-box .video-responsive-wrap{margin:0;border-radius:12px}
+.auto-video-box .video-facade-content{padding:0.5rem !important}
+.auto-video-box .video-facade-title{font-size:0.8rem !important;margin-bottom:0.15rem !important}
+.auto-video-box .video-facade-note{font-size:0.64rem !important}
+.auto-video-box .video-facade-play-btn{width:42px !important;height:42px !important}
+.auto-video-box .video-facade-play-pulse::before{width:54px !important;height:54px !important}
+.auto-video-box .video-facade-play-pulse{margin-bottom:0.45rem}
+.auto-video-caption{font-family:'Exo 2',sans-serif;font-size:0.72rem;font-weight:600;color:#8FA3C8;line-height:1.5;margin-top:0.55rem}
+.auto-video-caption a{color:#00D4FF;font-weight:800;text-decoration:none}
 .video-focus-overlay-btn {
   position: absolute;
   bottom: 12px;
@@ -3124,6 +3188,68 @@ a:not([href]), a[role="button"], [data-action-href] {
     </div>
 
   </div>
+
+<!-- MORE INVITE-ONLY SCRIPTS PUBLISHED ON TRADINGVIEW -->
+<div class="home-flow-section" id="more-tradingview-scripts" style="margin-top:2.5rem">
+  <div style="margin-bottom:1.4rem">
+    <span class="sec-tag">Published on TradingView</span>
+    <h2 class="sec-title" style="font-size:1.6rem;margin-bottom:0.35rem">More Invite-Only Systems.</h2>
+    <p class="sec-sub" style="margin:0">Chart previews from our published scripts — click any card to open the full invite-only script on TradingView in a new tab.</p>
+  </div>
+  <div class="results-grid-photo">
+    <a href="https://in.tradingview.com/script/tTA39Bv6-Trend-Algo-System-AlgoChief/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:block">
+  <div class="result-card-photo" style="cursor:pointer">
+    <div class="bar" style="background:linear-gradient(90deg,#FF4D6A,#FF4D6A)"></div>
+    <div class="result-photo-wrap">
+      <img src="assets/tv_trend_algo_system.png" alt="Trend Algo System EURUSD 30M chart preview" loading="lazy" decoding="async">
+      <div class="photo-strat-badge" style="color:#FF4D6A">Trend Algo System</div>
+      <div class="verified-badge">✓ TradingView</div>
+    </div>
+    <div class="result-card-body">
+      <div style="display:inline-block;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#FF4D6A;font-family:'Exo 2',sans-serif;font-weight:800;font-size:0.6rem;padding:2px 9px;border-radius:20px;letter-spacing:0.04em;margin-bottom:0.55rem">Trend Algo System [AlgoChief]</div>
+      <div class="res-head"><span class="res-pair" style="color:#FF4D6A">Trend Algo System</span><span class="res-tf">EURUSD · 30M</span></div>
+      <p style="color:#8899CC;font-size:0.78rem;line-height:1.55;margin:0.25rem 0 0.75rem">Multi-timeframe trend ribbon with bias validation, volatility gating and structure-based targets — built for systematic trend traders.</p>
+      <div class="res-tags"><span class="rtag">Invite-Only Indicator</span><span class="rtag">Trend Ribbon</span><span class="rtag">Multi-Timeframe</span></div>
+      <div style="display:flex;align-items:center;gap:5px;color:#FF4D6A;font-family:'Exo 2',sans-serif;font-size:0.75rem;font-weight:700;margin-top:0.8rem">Open on TradingView <span>↗</span></div>
+    </div>
+  </div>
+</a>
+    <a href="https://in.tradingview.com/script/YIX6qCaK-1-Minute-Pure-Price-Action-Scalper-AlgoChief/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:block">
+  <div class="result-card-photo" style="cursor:pointer">
+    <div class="bar" style="background:linear-gradient(90deg,#00E5A0,#00E5A0)"></div>
+    <div class="result-photo-wrap">
+      <img src="assets/tv_price_action_scalper.png" alt="1-Minute Pure Price Action Scalper BTCUSD chart preview" loading="lazy" decoding="async">
+      <div class="photo-strat-badge" style="color:#00E5A0">1-Minute Scalper</div>
+      <div class="verified-badge">✓ TradingView</div>
+    </div>
+    <div class="result-card-body">
+      <div style="display:inline-block;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#00E5A0;font-family:'Exo 2',sans-serif;font-weight:800;font-size:0.6rem;padding:2px 9px;border-radius:20px;letter-spacing:0.04em;margin-bottom:0.55rem">1-Minute Pure Price Action Scalper [AlgoChief]</div>
+      <div class="res-head"><span class="res-pair" style="color:#00E5A0">1-Minute Scalper</span><span class="res-tf">BTCUSD · 1M</span></div>
+      <p style="color:#8899CC;font-size:0.78rem;line-height:1.55;margin:0.25rem 0 0.75rem">Pure price-action entries for 1-minute scalping — no lagging oscillators, real-time buy/sell signals that adapt to any market.</p>
+      <div class="res-tags"><span class="rtag">Invite-Only Indicator</span><span class="rtag">Scalping</span><span class="rtag">1M Entries</span></div>
+      <div style="display:flex;align-items:center;gap:5px;color:#00E5A0;font-family:'Exo 2',sans-serif;font-size:0.75rem;font-weight:700;margin-top:0.8rem">Open on TradingView <span>↗</span></div>
+    </div>
+  </div>
+</a>
+    <a href="https://in.tradingview.com/script/vDy0nP2A-Golden-Cipher-AlgoChief/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:block">
+  <div class="result-card-photo" style="cursor:pointer">
+    <div class="bar" style="background:linear-gradient(90deg,#FFB800,#FFB800)"></div>
+    <div class="result-photo-wrap">
+      <img src="assets/tv_golden_cipher.png" alt="Golden Cipher XAUUSD 15M chart preview" loading="lazy" decoding="async">
+      <div class="photo-strat-badge" style="color:#FFB800">Golden Cipher</div>
+      <div class="verified-badge">✓ TradingView</div>
+    </div>
+    <div class="result-card-body">
+      <div style="display:inline-block;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#FFB800;font-family:'Exo 2',sans-serif;font-weight:800;font-size:0.6rem;padding:2px 9px;border-radius:20px;letter-spacing:0.04em;margin-bottom:0.55rem">Golden Cipher [AlgoChief]</div>
+      <div class="res-head"><span class="res-pair" style="color:#FFB800">Golden Cipher</span><span class="res-tf">XAUUSD · 15M</span></div>
+      <p style="color:#8899CC;font-size:0.78rem;line-height:1.55;margin:0.25rem 0 0.75rem">Neural composite strategy exclusive to Gold — separate buy/sell models, session filters, fixed risk and a trailing stop.</p>
+      <div class="res-tags"><span class="rtag">Invite-Only Strategy</span><span class="rtag">Neural Composite</span><span class="rtag">XAUUSD</span></div>
+      <div style="display:flex;align-items:center;gap:5px;color:#FFB800;font-family:'Exo 2',sans-serif;font-size:0.75rem;font-weight:700;margin-top:0.8rem">Open on TradingView <span>↗</span></div>
+    </div>
+  </div>
+</a>
+  </div>
+</div>
 
   <!-- STRATEGY SETUPS VIEW (Opens when any strategy card is clicked) -->
   <div id="strategy-setups-view" style="display:none;margin-top:2rem">
@@ -4489,51 +4615,89 @@ a:not([href]), a[role="button"], [data-action-href] {
     </div>
   </div>
 
-  <!-- AUTOMATION VIDEO TUTORIAL (TraderPost Example) -->
+  <!-- AUTOMATION VIDEO TUTORIALS (3 SMALL CLICK-TO-PLAY BOXES) -->
   <div class="video-tutorial-card">
     <div class="video-header-row">
       <div>
         <div class="video-badge-pill">
-          <span>🎬 Video Tutorial</span> &bull; <span>Live Demonstration</span>
+          <span>🎬 Video Tutorials</span> &bull; <span>3 Live Demonstrations</span>
         </div>
         <h3 class="video-title">
-          How Webhook Automation Works (TraderPost Setup Guide)
+          Alerts, Webhook Automation &amp; Live Broker Execution
         </h3>
         <p class="video-desc">
-          Step-by-step video demonstration showing how strategy alerts automatically execute live orders in the broker terminal.
+          Chhote step-by-step videos — TradingView alert se full automation setup, TraderPost webhook demo, aur live signal ka broker execution. Har video sirf click par load hoti hai.
         </p>
       </div>
-
     </div>
 
-    <!-- Responsive 16:9 Video Embed — Click to Play (zero initial load) -->
-    <div class="video-responsive-wrap" id="automationVideoWrap">
-      <div class="video-facade" id="automationVideoFacade" onclick="loadAndPlayVideo('automation', 'https://drive.google.com/file/d/1PdIX5zYxUcuvjfyrm_R52DkFvCLMH3d1/preview')" role="button" tabindex="0" aria-label="▶ Tap to Play — TraderPost Demo" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();loadAndPlayVideo('automation','https://drive.google.com/file/d/1PdIX5zYxUcuvjfyrm_R52DkFvCLMH3d1/preview');}">
-        <div class="video-facade-backdrop"></div>
-        <div class="video-facade-glow"></div>
-        <div class="video-facade-content">
-          <div class="video-facade-play-pulse">
-            <div class="video-facade-play-btn">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="#060B18" style="margin-left:3px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+    <div class="auto-video-grid">
+      <div class="auto-video-box">
+        <div class="video-responsive-wrap">
+          <div class="video-facade" id="autoVidAlertFacade" data-embed="https://drive.google.com/file/d/1fWmYLjHTKvrXhq_OxBhSR-6Q0GOsmuUz/preview" data-title="Alerts → Full Automation" onclick="loadVideoBox(this)" role="button" tabindex="0" aria-label="▶ Play — Alerts → Full Automation" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();loadVideoBox(this);}">
+            <div class="video-facade-backdrop "></div>
+            <div class="video-facade-glow" style="background:radial-gradient(circle, rgba(0,212,255,0.28) 0%, transparent 70%);"></div>
+            <div class="video-facade-content">
+              <div class="video-facade-play-pulse">
+                <div class="video-facade-play-btn" style="background:linear-gradient(135deg,rgba(0,212,255,0.9), #00D4FF);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#060B18" style="margin-left:2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </div>
+              </div>
+              <div class="video-facade-title">Alerts → Full Automation</div>
+              <div class="video-facade-note">Click to play · Setup guide</div>
             </div>
           </div>
-          <div class="video-facade-title">▶ Tap to Play — TraderPost Demo</div>
-          <div class="video-facade-note">Video loads only after click &bull; 1080p HD &bull; 2 min</div>
+          <div class="video-box-container" style="width:100%;height:100%;display:none;position:absolute;top:0;left:0;"></div>
         </div>
+        <div class="auto-video-caption">TradingView alert lagakar fully automated setup. <a href="https://drive.google.com/file/d/1fWmYLjHTKvrXhq_OxBhSR-6Q0GOsmuUz/view" target="_blank" rel="noopener noreferrer">Drive ↗</a></div>
       </div>
-      <div id="automationVideoContainer" style="width:100%;height:100%;display:none;"></div>
-    </div>
-    <div style="margin:0 0 0.2rem;font-size:0.78rem;color:#7E90B8;">
-      Player not working? <a href="https://drive.google.com/file/d/1PdIX5zYxUcuvjfyrm_R52DkFvCLMH3d1/view" target="_blank" rel="noopener noreferrer" style="color:#00D4FF;font-weight:700;">Open directly in Google Drive ↗</a>
+      <div class="auto-video-box">
+        <div class="video-responsive-wrap">
+          <div class="video-facade" id="autoVidTraderpostFacade" data-embed="https://drive.google.com/file/d/1PdIX5zYxUcuvjfyrm_R52DkFvCLMH3d1/preview" data-title="TraderPost Webhook Demo" onclick="loadVideoBox(this)" role="button" tabindex="0" aria-label="▶ Play — TraderPost Webhook Demo" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();loadVideoBox(this);}">
+            <div class="video-facade-backdrop "></div>
+            <div class="video-facade-glow" style="background:radial-gradient(circle, rgba(0,212,255,0.28) 0%, transparent 70%);"></div>
+            <div class="video-facade-content">
+              <div class="video-facade-play-pulse">
+                <div class="video-facade-play-btn" style="background:linear-gradient(135deg,rgba(0,212,255,0.9), #00D4FF);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#060B18" style="margin-left:2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </div>
+              </div>
+              <div class="video-facade-title">TraderPost Webhook Demo</div>
+              <div class="video-facade-note">Click to play · Live demo</div>
+            </div>
+          </div>
+          <div class="video-box-container" style="width:100%;height:100%;display:none;position:absolute;top:0;left:0;"></div>
+        </div>
+        <div class="auto-video-caption">Webhook automation ka live demo (TraderPost example). <a href="https://drive.google.com/file/d/1PdIX5zYxUcuvjfyrm_R52DkFvCLMH3d1/view" target="_blank" rel="noopener noreferrer">Drive ↗</a></div>
+      </div>
+      <div class="auto-video-box">
+        <div class="video-responsive-wrap">
+          <div class="video-facade" id="autoVidLiveFacade" data-embed="https://drive.google.com/file/d/1zXhrRxkl15UN4oQVKQy08W3T9LAXkb3x/preview" data-title="Live Broker Execution" onclick="loadVideoBox(this)" role="button" tabindex="0" aria-label="▶ Play — Live Broker Execution" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();loadVideoBox(this);}">
+            <div class="video-facade-backdrop backtest-bg"></div>
+            <div class="video-facade-glow" style="background:radial-gradient(circle, rgba(0,229,160,0.28) 0%, transparent 70%);"></div>
+            <div class="video-facade-content">
+              <div class="video-facade-play-pulse">
+                <div class="video-facade-play-btn" style="background:linear-gradient(135deg,rgba(0,229,160,0.9), #00D4FF);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#060B18" style="margin-left:2px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </div>
+              </div>
+              <div class="video-facade-title">Live Broker Execution</div>
+              <div class="video-facade-note">Click to play · 1s trades</div>
+            </div>
+          </div>
+          <div class="video-box-container" style="width:100%;height:100%;display:none;position:absolute;top:0;left:0;"></div>
+        </div>
+        <div class="auto-video-caption">Live signal → broker execution, trade within 1 second. <a href="https://drive.google.com/file/d/1zXhrRxkl15UN4oQVKQy08W3T9LAXkb3x/view" target="_blank" rel="noopener noreferrer">Drive ↗</a></div>
+      </div>
     </div>
 
-    <!-- Note & Clarification Box as specifically requested by user -->
+    <!-- Note & Clarification Box -->
     <div class="video-note-box">
       <div style="font-family: 'Exo 2', sans-serif; font-weight: 700; font-size: 0.85rem; color: #00D4FF; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 6px;">
         <span>ℹ️ Note &bull; Example Only</span>
       </div>
       <p style="color: #A5B6D4; font-size: 0.8rem; line-height: 1.6; margin: 0;">
-        This video illustrates webhook automated trading using <strong>TraderPost</strong> as a practical example. Please note that automated execution can also be configured with other webhook connectors, bridge tools, and direct broker APIs (e.g. PineConnector, custom webhooks, or your preferred broker's API bridge). We provide complete guidance for your specific setup.
+        Videos illustrate webhook / alert automation using <strong>TraderPost</strong> and live broker execution as practical examples. Automated execution can also be configured with other webhook connectors, bridge tools, and direct broker APIs (e.g. PineConnector, custom webhooks, or your preferred broker's API bridge). We provide complete guidance for your specific setup.
       </p>
     </div>
   </div>
@@ -7968,6 +8132,37 @@ a:has(.result-card-photo) {
     </div>
     </a></div>
 </div>
+
+<!-- GOLDEN CIPHER — XAUUSD BACKTEST REPORT + CHART -->
+<div class="container" style="padding-top:1.3rem;padding-bottom:0.2rem">
+  <div style="background:var(--navy3);border:1px solid rgba(255,184,0,0.35);border-radius:16px;overflow:hidden;box-shadow:0 8px 36px rgba(255,184,0,0.08)">
+    <div style="background:linear-gradient(90deg,rgba(255,184,0,0.13),rgba(255,140,0,0.05));padding:0.8rem 1.1rem;border-bottom:1px solid rgba(255,184,0,0.25);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="font-family:'Exo 2',sans-serif;font-weight:900;font-size:0.9rem;color:#FFB800">✦ NEW · GOLDEN CIPHER</span>
+        <span class="rtag" style="border-color:rgba(255,184,0,0.45);color:#FFB800">XAUUSD · 15M</span>
+        <span class="rtag">Neural Composite Strategy</span>
+      </div>
+      <a href="https://in.tradingview.com/script/vDy0nP2A-Golden-Cipher-AlgoChief/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,184,0,0.12);border:1px solid rgba(255,184,0,0.45);color:#FFB800;padding:0.4rem 0.85rem;border-radius:8px;font-family:'Exo 2',sans-serif;font-size:0.75rem;font-weight:800;text-decoration:none">View Full Report on TradingView ↗</a>
+    </div>
+    <div style="padding:1.1rem">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.7rem;margin-bottom:1rem">
+        <div style="background:rgba(0,229,160,0.06);border:1px solid rgba(0,229,160,0.25);border-radius:9px;padding:0.7rem;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-weight:900;font-size:0.9rem;color:#00E5A0">+18.22%</div><div style="font-size:0.62rem;color:#5A6A99;margin-top:2px">Net P&amp;L · $1,822.31</div></div>
+        <div style="background:rgba(255,107,122,0.06);border:1px solid rgba(255,107,122,0.25);border-radius:9px;padding:0.7rem;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-weight:900;font-size:0.9rem;color:#FF6B7A">1.76%</div><div style="font-size:0.62rem;color:#5A6A99;margin-top:2px">Max Drawdown · $200.08</div></div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);border-radius:9px;padding:0.7rem;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-weight:900;font-size:0.9rem;color:#FFB800">80.48%</div><div style="font-size:0.62rem;color:#5A6A99;margin-top:2px">Win Rate · 169/210</div></div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);border-radius:9px;padding:0.7rem;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-weight:900;font-size:0.9rem;color:#FFB800">2.115</div><div style="font-size:0.62rem;color:#5A6A99;margin-top:2px">Profit Factor</div></div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);border-radius:9px;padding:0.7rem;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-weight:900;font-size:0.9rem;color:#FFB800">210</div><div style="font-size:0.62rem;color:#5A6A99;margin-top:2px">Total Trades</div></div>
+      </div>
+      <img src="assets/tv_golden_cipher_report.png" alt="Golden Cipher TradingView equity curve — XAUUSD 15M strategy report" loading="lazy" decoding="async" style="width:100%;display:block;border-radius:10px;border:1px solid rgba(255,184,0,0.22)">
+      <div style="text-align:center;color:#5A6A99;font-size:0.72rem;font-style:italic;margin-top:0.6rem">Golden Cipher equity curve — TradingView Strategy Report · XAUUSD · 15 Minutes</div>
+      <img src="assets/tv_golden_cipher.png" alt="Golden Cipher XAUUSD 15M strategy chart with buy and sell markers" loading="lazy" decoding="async" style="width:100%;display:block;border-radius:10px;border:1px solid rgba(255,184,0,0.22);margin-top:1rem">
+      <div style="text-align:center;color:#5A6A99;font-size:0.72rem;font-style:italic;margin-top:0.6rem">Strategy chart — buy / sell signals plotted on XAUUSD · 15 Minutes</div>
+      <div style="margin-top:1rem;padding:0.85rem 1rem;background:rgba(255,184,0,0.06);border:1px solid rgba(255,184,0,0.2);border-radius:10px;color:#8899CC;font-size:0.76rem;line-height:1.6">
+        <strong style="color:#FFB800">Backtest config:</strong> $10,000 initial capital · 1 unit fixed order size · SL 400 / TP 250 pips · trailing stop 160 → 16 pips · commission $0.025/order · slippage 2 ticks · verified period Jan 2026 – Nov 2026. <a href="https://in.tradingview.com/script/vDy0nP2A-Golden-Cipher-AlgoChief/" target="_blank" rel="noopener noreferrer" style="color:#FFB800;font-weight:700">Open full report ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="container list-only" style="padding-top:0.5rem;padding-bottom:1rem">
   <h2 class="sec-title" style="font-size:1.4rem;margin-bottom:1rem">Quick Setup Summary — XAUUSD</h2>
   <div style="overflow-x:auto;background:var(--navy3);border:1px solid var(--border2);border-radius:14px">
