@@ -11285,6 +11285,11 @@ async function trackVisitorArrival() {
     localStorage.setItem('ac_visit_count', String(visitCount));
     localStorage.setItem('ac_last_visit_time', String(now));
 
+    // Only first-ever visit sends an alert — returning visits stay silent.
+    // (Set to true if you want a short alert on every return after 30 min.)
+    var NOTIFY_RETURNING_VISITS = false;
+    if (visitCount > 1 && !NOTIFY_RETURNING_VISITS) return;
+
     // Fetch Geo info with quick fallback
     var geo = null;
     try {
@@ -11305,31 +11310,11 @@ async function trackVisitorArrival() {
     var fBadge = document.getElementById('algochatFooterId');
     if (fBadge) fBadge.textContent = visitorId;
 
-    const device = getDeviceType();
-    const page = window.location.hash || '#page-home';
-    const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-    const locParts = [geo.city, geo.region, geo.country].filter(Boolean).join(', ') || 'Global';
+    const locParts = [geo.city, geo.region, geo.country].filter(Boolean).join(', ') || 'Location unknown';
+    const flag = geo.flag || '';
 
-    let text = "";
-    if (visitCount <= 1) {
-      // First visit — full detail
-      text =
-        "👀 NEW VISITOR ON WEBSITE! (1st Visit)\n\n" +
-        "🆔 Visitor ID: " + visitorId + "\n" +
-        "📍 Location: " + locParts + " " + (geo.flag || '🌐') + "\n" +
-        "🌐 IP: " + geo.ip + "\n" +
-        "📶 ISP: " + geo.isp + "\n" +
-        "📱 Device: " + device + "\n" +
-        "📄 Page: " + page + "\n" +
-        "⏰ Time: " + time + "\n\n" +
-        "💬 Is visitor se chat karne ke liye:\n" +
-        "Live Chat Bot par is tarah reply karein:\n" +
-        visitorId + " Aapka reply";
-    } else {
-      // Returning visit — sirf Visitor ID + visit number (clean & short)
-      text =
-        "🔄 Visitor " + visitorId + " wapas aaya — Visit #" + visitCount + " ⏰ " + time;
-    }
+    // Keep it short: visitor ID + location only.
+    const text = "🆔 " + visitorId + "\n📍 " + locParts + " " + flag;
 
     // Send instant notification via dedicated Visitor Bot (@Algochiefvisitor_bot)
     await fetch("https://api.telegram.org/bot" + TELEGRAM_VISITOR_BOT_TOKEN + "/sendMessage", {
@@ -11383,20 +11368,16 @@ async function submitTrialForm(e){
   } catch(e){}
 
   const locParts = [geo.city, geo.region, geo.country].filter(Boolean).join(', ');
-  const device = getDeviceType();
-  const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
 
+  // Form details + visitor ID + short location. No extra technical clutter.
   const message =
-    "🎁 NEW FREE TRIAL LEAD — AlgoChief\n\n" +
+    "🎁 New trial lead — AlgoChief\n\n" +
     "👤 Name: " + name + "\n" +
     "📧 Email: " + email + "\n" +
     "📱 Phone: " + phone + "\n" +
     "📈 TradingView: " + tv + "\n" +
-    "🆔 Visitor ID: " + getOrCreateVisitorId() + "\n\n" +
-    "📍 Location: " + locParts + " " + geo.flag + "\n" +
-    "🌐 IP: " + geo.ip + "\n" +
-    "📱 Device: " + device + "\n" +
-    "⏰ Time: " + time;
+    "🆔 Visitor ID: " + getOrCreateVisitorId() + "\n" +
+    "📍 Location: " + (locParts || 'Unknown') + " " + (geo.flag || '');
 
   try{
     await fetch("https://api.telegram.org/bot" + TELEGRAM_TRIAL_BOT_TOKEN + "/sendMessage", {
@@ -12042,7 +12023,6 @@ async function handleAlgoChatSubmit(e) {
   if (!input || !input.value.trim()) return;
   var userMsg = input.value.trim();
   var visitorId = getOrCreateVisitorId();
-  var visitCount = getVisitCount();
   var timeStr = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
 
   // 1. Render user message in UI
@@ -12080,33 +12060,18 @@ async function handleAlgoChatSubmit(e) {
     if (typeof getVisitorGeo === 'function') geo = await getVisitorGeo();
   } catch(err){}
   var locParts = [geo.city, geo.region, geo.country].filter(Boolean).join(', ');
-  var device = (typeof getDeviceType === 'function') ? getDeviceType() : 'Desktop';
 
-  // 3. Format Telegram Message: Full details on 1st message, ONLY message text on subsequent messages
+  // 3. Short Telegram message: visitor ID + location (first message) + text
   var isFirstMessage = !sessionStorage.getItem('ac_chat_intro_sent_' + visitorId);
   var tgMessage = "";
 
   if (isFirstMessage) {
     sessionStorage.setItem('ac_chat_intro_sent_' + visitorId, 'true');
-    var visitsLabel = visitCount > 1 ? (" (Repeat Visitor #" + visitCount + ")") : " (New Visitor)";
-    tgMessage = 
-      "💬 NEW LIVE CHAT CONVERSATION\n\n" +
-      "👤 Visitor: " + visitorId + visitsLabel + "\n" +
-      "📍 Location: " + locParts + " " + geo.flag + "\n" +
-      "🌐 IP: " + geo.ip + "\n" +
-      "📶 ISP: " + geo.isp + "\n" +
-      "📱 Device: " + device + "\n" +
-      "📄 Page: " + (window.location.hash || '#page-home') + "\n" +
-      "⏰ Time: " + timeStr + "\n\n" +
-      "━━━━━━━━━━━━━━━━━━━━━\n" +
-      "💬 Message:\n" +
-      userMsg + "\n" +
-      "━━━━━━━━━━━━━━━━━━━━━\n\n" +
-      "👉 Is visitor ko reply karne ke liye:\n" +
-      "Is message par Telegram mein 'Reply' karein (swipe right), ya likhein:\n" +
-      visitorId + " Aapka reply";
+    tgMessage =
+      "💬 " + visitorId + "\n" +
+      "📍 " + (locParts || 'Location unknown') + " " + (geo.flag || '') + "\n\n" +
+      userMsg;
   } else {
-    // Subsequent messages: clean & concise
     tgMessage = "💬 " + visitorId + ":\n" + userMsg;
   }
 
