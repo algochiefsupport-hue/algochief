@@ -11241,25 +11241,53 @@ function migrateLegacyVisitorId(oldId, newId) {
   } catch(e){}
 }
 
+// In-memory copy guarantees one ID for the whole page even when the
+// browser blocks localStorage, cookies and sessionStorage (private mode).
+var __visitorIdMemory = null;
+
+function readSessionVisitorId() {
+  try {
+    var id = sessionStorage.getItem('ac_visitor_id_session');
+    return (id && VISITOR_ID_RE.test(id)) ? id : null;
+  } catch(e){ return null; }
+}
+
 function getOrCreateVisitorId() {
+  if (__visitorIdMemory) return __visitorIdMemory;
+
   var stored = null;
   try { stored = localStorage.getItem('ac_visitor_id'); } catch(e){}
   if (stored && VISITOR_ID_RE.test(stored)) {
+    __visitorIdMemory = stored;
     if (getVisitorCookie() !== stored) setVisitorCookie(stored);
+    try { sessionStorage.setItem('ac_visitor_id_session', stored); } catch(e){}
     return stored;
   }
 
   // localStorage cleared? Recover the same ID from the cookie.
   var cookieId = getVisitorCookie();
   if (cookieId && VISITOR_ID_RE.test(cookieId)) {
+    __visitorIdMemory = cookieId;
     try { localStorage.setItem('ac_visitor_id', cookieId); } catch(e){}
+    try { sessionStorage.setItem('ac_visitor_id_session', cookieId); } catch(e){}
     return cookieId;
+  }
+
+  // Cookie blocked too? Recover from this tab's sessionStorage.
+  var sessionId = readSessionVisitorId();
+  if (sessionId) {
+    __visitorIdMemory = sessionId;
+    try { localStorage.setItem('ac_visitor_id', sessionId); } catch(e){}
+    setVisitorCookie(sessionId);
+    return sessionId;
   }
 
   // Brand new device (or one-time upgrade from old 4-digit IP ID)
   var newId = generateVisitorId();
+  __visitorIdMemory = newId;
   migrateLegacyVisitorId(stored, newId);
   try { localStorage.setItem('ac_visitor_id', newId); } catch(e){}
+  try { sessionStorage.setItem('ac_visitor_id_session', newId); } catch(e){}
   setVisitorCookie(newId);
   return newId;
 }
