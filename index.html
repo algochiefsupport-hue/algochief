@@ -11191,63 +11191,99 @@ function getDeviceType() {
   return 'Desktop';
 }
 
-// Track new visitor on site load (session-throttled to avoid spam)
-// Helper: Hash IP to 4-digit visitor ID (#1000 - #9999), exactly matching Live Chat
-function hashIpToVisitorId(ip) {
-  if (!ip || ip === 'Unknown') return null;
-  var hash = 0;
-  for (var i = 0; i < ip.length; i++) {
-    hash = ((hash << 5) - hash) + ip.charCodeAt(i);
-    hash |= 0;
-  }
-  var num = (Math.abs(hash) % 9000) + 1000;
-  return '#' + num;
+// ── STABLE VISITOR ID ──────────────────────────────────────────
+// Device-level identity: same browser = same ID across reloads, tabs,
+// browser restarts and next-day visits. IP is NOT used for identity
+// (mobile IP / VPN changes would otherwise create a new visitor).
+// Stored in localStorage + a 1-year first-party cookie as fallback.
+var VISITOR_ID_RE   = /^#[A-Z0-9]{6}$/;
+var VISITOR_COOKIE  = 'ac_vid';
+
+function setVisitorCookie(id) {
+  try {
+    var secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = VISITOR_COOKIE + '=' + encodeURIComponent(id) +
+      '; Max-Age=31536000; Path=/; SameSite=Lax' + secure;
+  } catch(e){}
 }
 
-// Helper: Get or create Visitor ID (shared between Visitor Bot and Live Chat)
-function getOrCreateVisitorId() {
-  if (visitorGeoCache && visitorGeoCache.ip && visitorGeoCache.ip !== 'Unknown') {
-    var ipId = hashIpToVisitorId(visitorGeoCache.ip);
-    if (ipId) {
-      localStorage.setItem('ac_visitor_id', ipId);
-      return ipId;
+function getVisitorCookie() {
+  try {
+    var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + VISITOR_COOKIE + '=([^;]+)'));
+    return m ? decodeURIComponent(m[1]) : null;
+  } catch(e){ return null; }
+}
+
+// 32-char alphabet (no 0/O/1/I) = ~1 billion combinations
+function generateVisitorId() {
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var out = '';
+  try {
+    var bytes = new Uint8Array(6);
+    (window.crypto || window.msCrypto).getRandomValues(bytes);
+    for (var i = 0; i < 6; i++) out += chars.charAt(bytes[i] % chars.length);
+  } catch(e) {
+    for (var j = 0; j < 6; j++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return '#' + out;
+}
+
+// Move old chat history to the new stable ID (one-time upgrade)
+function migrateLegacyVisitorId(oldId, newId) {
+  try {
+    if (oldId && oldId !== newId) {
+      var oldKey = 'algochat_hist_' + oldId;
+      var newKey = 'algochat_hist_' + newId;
+      var hist = localStorage.getItem(oldKey);
+      if (hist && !localStorage.getItem(newKey)) localStorage.setItem(newKey, hist);
+      if (hist) localStorage.removeItem(oldKey);
     }
+  } catch(e){}
+}
+
+function getOrCreateVisitorId() {
+  var stored = null;
+  try { stored = localStorage.getItem('ac_visitor_id'); } catch(e){}
+  if (stored && VISITOR_ID_RE.test(stored)) {
+    if (getVisitorCookie() !== stored) setVisitorCookie(stored);
+    return stored;
   }
-  var id = localStorage.getItem('ac_visitor_id');
-  if (id) {
-    return id;
+
+  // localStorage cleared? Recover the same ID from the cookie.
+  var cookieId = getVisitorCookie();
+  if (cookieId && VISITOR_ID_RE.test(cookieId)) {
+    try { localStorage.setItem('ac_visitor_id', cookieId); } catch(e){}
+    return cookieId;
   }
-  // Generate stable #xxxx fallback
-  var randNum = Math.floor(1000 + Math.random() * 9000);
-  var fallbackId = '#' + randNum;
-  localStorage.setItem('ac_visitor_id', fallbackId);
-  return fallbackId;
+
+  // Brand new device (or one-time upgrade from old 4-digit IP ID)
+  var newId = generateVisitorId();
+  migrateLegacyVisitorId(stored, newId);
+  try { localStorage.setItem('ac_visitor_id', newId); } catch(e){}
+  setVisitorCookie(newId);
+  return newId;
 }
 
 // Function to track visitor arrival and send live Telegram notification
 async function trackVisitorArrival() {
   try {
     var now = Date.now();
-    // 10-second session debounce to prevent duplicate spam on rapid reload
-    var lastSent = parseInt(sessionStorage.getItem('ac_visitor_alert_sent') || '0', 10);
-    if (now - lastSent < 10000) return;
-    sessionStorage.setItem('ac_visitor_alert_sent', String(now));
 
-    // Calculate persistent visit count in localStorage
-    var visitCount = parseInt(localStorage.getItem('ac_visit_count') || '0', 10);
+    // Same 30-minute session (2-3 quick opens/reloads) = no duplicate alert.
     var lastVisitTime = parseInt(localStorage.getItem('ac_last_visit_time') || '0', 10);
+    if (lastVisitTime && (now - lastVisitTime < 30 * 60 * 1000)) return;
 
-    // If new session or more than 30 seconds since last visit recorded:
-    if (!sessionStorage.getItem('ac_session_counted') || (now - lastVisitTime > 30000)) {
-      visitCount = visitCount + 1;
-      localStorage.setItem('ac_visit_count', String(visitCount));
-      localStorage.setItem('ac_last_visit_time', String(now));
-      sessionStorage.setItem('ac_session_counted', 'true');
-    } else if (visitCount === 0) {
-      visitCount = 1;
-      localStorage.setItem('ac_visit_count', '1');
-      localStorage.setItem('ac_last_visit_time', String(now));
-    }
+    // Cross-tab safety net while a brand-new visit is being recorded.
+    var lastSent = parseInt(localStorage.getItem('ac_visitor_alert_sent') || '0', 10);
+    if (now - lastSent < 30000) return;
+    localStorage.setItem('ac_visitor_alert_sent', String(now));
+
+    // Persistent visit counter — a new visit only after 30 min inactivity.
+    var visitCount = parseInt(localStorage.getItem('ac_visit_count') || '0', 10);
+    visitCount = visitCount + 1;
+    if (!visitCount || visitCount < 1) visitCount = 1;
+    localStorage.setItem('ac_visit_count', String(visitCount));
+    localStorage.setItem('ac_last_visit_time', String(now));
 
     // Fetch Geo info with quick fallback
     var geo = null;
@@ -11260,12 +11296,8 @@ async function trackVisitorArrival() {
       geo = { ip: 'Direct', country: 'Online', flag: '🌐', region: '', city: '', isp: 'Unknown' };
     }
 
-    // Exactly same visitor ID format as Live Chat (#xxxx)
-    var visitorId = (geo.ip && geo.ip !== 'Unknown' && geo.ip !== 'Direct') ? hashIpToVisitorId(geo.ip) : null;
-    if (!visitorId) {
-      visitorId = getOrCreateVisitorId();
-    }
-    localStorage.setItem('ac_visitor_id', visitorId);
+    // Stable device ID — never changed by a new IP/network
+    var visitorId = getOrCreateVisitorId();
 
     // Update Live Chat header badge if open
     var hBadge = document.getElementById('algochatHeaderId');
@@ -11359,7 +11391,8 @@ async function submitTrialForm(e){
     "👤 Name: " + name + "\n" +
     "📧 Email: " + email + "\n" +
     "📱 Phone: " + phone + "\n" +
-    "📈 TradingView: " + tv + "\n\n" +
+    "📈 TradingView: " + tv + "\n" +
+    "🆔 Visitor ID: " + getOrCreateVisitorId() + "\n\n" +
     "📍 Location: " + locParts + " " + geo.flag + "\n" +
     "🌐 IP: " + geo.ip + "\n" +
     "📱 Device: " + device + "\n" +
@@ -11748,57 +11781,13 @@ document.addEventListener('keydown', function(e) {
 /* ══════════ ALGOCHIEF 2-WAY TELEGRAM LIVE CHAT ENGINE ══════════ */
 // (Reusing global TELEGRAM_BOT_TOKEN & TELEGRAM_CHAT_ID)
 
-// Consistent Deterministic Visitor ID (Same across Chrome, Edge, Firefox, Incognito)
-function hashIpToVisitorId(ip) {
-  if (!ip || ip === 'Unknown') return null;
-  var hash = 0;
-  for (var i = 0; i < ip.length; i++) {
-    hash = ((hash << 5) - hash) + ip.charCodeAt(i);
-    hash |= 0;
-  }
-  var num = (Math.abs(hash) % 9000) + 1000;
-  return '#' + num;
-}
-
-function getOrCreateVisitorId() {
-  // If IP is already cached, derive stable ID from IP
-  if (visitorGeoCache && visitorGeoCache.ip && visitorGeoCache.ip !== 'Unknown') {
-    var ipId = hashIpToVisitorId(visitorGeoCache.ip);
-    if (ipId) {
-      localStorage.setItem('ac_visitor_id', ipId);
-      return ipId;
-    }
-  }
-
-  var id = localStorage.getItem('ac_visitor_id');
-  if (id) {
-    if (!sessionStorage.getItem('ac_session_counted')) {
-      sessionStorage.setItem('ac_session_counted', 'true');
-      var visits = parseInt(localStorage.getItem('ac_visit_count') || '1', 10) + 1;
-      localStorage.setItem('ac_visit_count', visits.toString());
-    }
-    return id;
-  }
-
-  // Temporary ID until Geo IP resolves
-  return '#1000';
-}
-
-// Sync Visitor ID across browsers as soon as Geo IP is fetched
-async function syncVisitorIdWithGeo() {
-  try {
-    var geo = await getVisitorGeo();
-    if (geo && geo.ip && geo.ip !== 'Unknown') {
-      var stableId = hashIpToVisitorId(geo.ip);
-      if (stableId) {
-        localStorage.setItem('ac_visitor_id', stableId);
-        var hBadge = document.getElementById('algochatHeaderId');
-        if (hBadge) hBadge.textContent = stableId;
-        var fBadge = document.getElementById('algochatFooterId');
-        if (fBadge) fBadge.textContent = stableId;
-      }
-    }
-  } catch(e){}
+// Keep the Live Chat badges in sync with the stable visitor ID
+function syncVisitorBadges() {
+  var vId = getOrCreateVisitorId();
+  var hBadge = document.getElementById('algochatHeaderId');
+  if (hBadge) hBadge.textContent = vId;
+  var fBadge = document.getElementById('algochatFooterId');
+  if (fBadge) fBadge.textContent = vId;
 }
 
 function getVisitCount() {
@@ -12169,7 +12158,7 @@ async function checkTelegramReplies() {
       if (msg.reply_to_message && msg.reply_to_message.text && msg.reply_to_message.text.indexOf(visitorId) !== -1) {
         isForMe = true;
       }
-      // Check 2: Did Admin prefix message with #XXXX?
+      // Check 2: Did Admin prefix message with the visitor ID (e.g. #ABC123)?
       else if (replyText.indexOf(visitorId) === 0) {
         isForMe = true;
         replyText = replyText.substring(visitorId.length).trim();
@@ -12227,7 +12216,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (fBadge) fBadge.textContent = vId;
 
   loadSavedChatHistory();
-  syncVisitorIdWithGeo();
+  syncVisitorBadges();
   startReplyPolling();
 });
 
