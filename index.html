@@ -2814,7 +2814,7 @@ a:not([href]), a[role="button"], [data-action-href] {
     <div class="strat-header-text">
       <span class="sec-tag">Our Strategies</span>
       <h2 class="sec-title">Choose Your Edge.</h2>
-      <p class="sec-sub">6 invite-only systems — each built for a specific trading style. Click any card to view its full backtesting report.</p>
+      <p class="sec-sub">9 invite-only systems &amp; scripts — each built for a specific trading style. Click any card to view its full report or TradingView page.</p>
     </div>
     <div class="strat-header-btns">
       <a data-action-data-ext-href="#pricing" tabindex="0" role="button"  onclick="showPage('page-pricing');return false;" class="btn-primary">⚡ Apply for Access</a>
@@ -3187,76 +3187,149 @@ a:not([href]), a[role="button"], [data-action-href] {
       </div>
     </div>
 
-  </div>
+    <!-- Overview Card 07: Golden Cipher (TradingView strategy) -->
+    <div class="strat-overview-card" id="card-goldencipher"
+      style="background:var(--navy3);border:1px solid rgba(255,184,0,0.25);border-radius:16px;padding:1.4rem;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;--active-color:#FFB800"
+      onclick="openStrategyDetail('sym-xau','xau-goldencipher');return false;"
+      onmouseover="if(!this.classList.contains('active')){this.style.borderColor='rgba(255,184,0,0.6)';this.style.transform='translateY(-3px)'}"
+      onmouseout="if(!this.classList.contains('active')){this.style.borderColor='rgba(255,184,0,0.25)';this.style.transform='translateY(0)'}">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#FFB800,#FF8C00)"></div>
+      <div style="position:absolute;top:10px;right:12px;background:rgba(0,229,160,0.12);border:1px solid rgba(0,229,160,0.35);color:#00E5A0;font-family:'Exo 2',sans-serif;font-weight:800;font-size:0.62rem;padding:2px 8px;border-radius:20px;letter-spacing:0.04em">Gold Exclusive</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.9rem">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,184,0,0.12);border:1px solid rgba(255,184,0,0.3);display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-weight:900;color:#FFB800;font-size:1rem;flex-shrink:0">07</div>
+        <div>
+          <div style="font-family:'Exo 2',sans-serif;font-weight:800;font-size:1rem;color:#E8EFFF">Golden Cipher</div>
+          <div style="font-size:0.72rem;color:#5A6A99">Neural Composite Gold Strategy</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.45rem;margin-bottom:0.8rem">
+        <div style="background:var(--navy4);border-radius:8px;padding:0.45rem 0.3rem;text-align:center">
+          <div style="font-family:'Exo 2',sans-serif;font-weight:700;font-size:0.88rem;color:#00E5A0">80.48%</div>
+          <div style="font-size:0.6rem;color:#5A6A99">Win Rate</div>
+        </div>
+        <div style="background:var(--navy4);border-radius:8px;padding:0.45rem 0.3rem;text-align:center">
+          <div style="font-family:'Exo 2',sans-serif;font-weight:700;font-size:0.88rem;color:#FFB800">2.115</div>
+          <div style="font-size:0.6rem;color:#5A6A99">Profit Factor</div>
+        </div>
+        <div style="background:var(--navy4);border-radius:8px;padding:0.45rem 0.3rem;text-align:center">
+          <div style="font-family:'Exo 2',sans-serif;font-weight:700;font-size:0.88rem;color:#00D4FF">1.76%</div>
+          <div style="font-size:0.6rem;color:#5A6A99">Max Drawdown</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:0.5rem 0.75rem;margin-bottom:0.85rem;font-size:0.71rem">
+        <div style="display:flex;justify-content:space-between;padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+          <span style="color:#5A6A99">Net P&amp;L</span>
+          <span style="color:#00E5A0;font-weight:700">+$1,822.31 &middot; +18.22%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+          <span style="color:#5A6A99">Timeframes</span>
+          <span style="color:#8899CC;font-weight:600">15M</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:0.2rem 0">
+          <span style="color:#5A6A99">Symbols</span>
+          <span style="color:#B0BFDD;font-weight:600">XAUUSD</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;color:#FFB800;font-family:'Exo 2',sans-serif;font-size:0.76rem;font-weight:700">
+        View Default Settings &amp; Report <span>&rarr;</span>
+      </div>
+    </div>
 
-<!-- MORE INVITE-ONLY SCRIPTS PUBLISHED ON TRADINGVIEW -->
-<div class="home-flow-section" id="more-tradingview-scripts" style="margin-top:2.5rem">
-  <div style="margin-bottom:1.4rem">
-    <span class="sec-tag">Published on TradingView</span>
-    <h2 class="sec-title" style="font-size:1.6rem;margin-bottom:0.35rem">More Invite-Only Systems.</h2>
-    <p class="sec-sub" style="margin:0">Chart previews from our published scripts — 01 to 03. Click any card to open its full report and default settings.</p>
-  </div>
-  <div class="results-grid-photo">
+    <!-- Overview Card 08: Trend Algo System (TradingView indicator) -->
+    <a href="https://in.tradingview.com/script/tTA39Bv6-Trend-Algo-System-AlgoChief/" target="_blank" rel="noopener noreferrer" class="strat-overview-card" id="card-trendalgosystem"
+      style="background:var(--navy3);border:1px solid rgba(255,77,106,0.25);border-radius:16px;padding:1.4rem;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;--active-color:#FF4D6A;display:block;text-decoration:none"
+      onmouseover="this.style.borderColor='rgba(255,77,106,0.6)';this.style.transform='translateY(-3px)'"
+      onmouseout="this.style.borderColor='rgba(255,77,106,0.25)';this.style.transform='translateY(0)'">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#FF4D6A,#FF8C00)"></div>
+      <div style="position:absolute;top:10px;right:12px;background:rgba(0,229,160,0.12);border:1px solid rgba(0,229,160,0.35);color:#00E5A0;font-family:'Exo 2',sans-serif;font-weight:800;font-size:0.62rem;padding:2px 8px;border-radius:20px;letter-spacing:0.04em">Trend Ribbon</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.9rem">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,77,106,0.12);border:1px solid rgba(255,77,106,0.3);display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-weight:900;color:#FF4D6A;font-size:1rem;flex-shrink:0">08</div>
+        <div>
+          <div style="font-family:'Exo 2',sans-serif;font-weight:800;font-size:1rem;color:#E8EFFF">Trend Algo System</div>
+          <div style="font-size:0.72rem;color:#5A6A99">Multi-Timeframe Trend Ribbon</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.45rem;margin-bottom:0.8rem">
+        <div style="background:var(--navy4);border-radius:8px;padding:0.45rem 0.3rem;text-align:center">
+          <div style="font-family:'Exo 2',sans-serif;font-weight:700;font-size:0.88rem;color:#00E5A0">MTF</div>
+          <div style="font-size:0.6rem;color:#5A6A99">Trend Alignment</div>
+        </div>
+        <div style="background:var(--navy4);border-radius:8px;padding:0.45rem 0.3rem;text-align:center">
+          <div style="font-family:'Exo 2',sans-serif;font-weight:700;font-size:0.88rem;color:#FF4D6A">3</div>
+          <div style="font-size:0.6rem;color:#5A6A99">Bias Layers</div>
+        </div>
+        <div style="background:var(--navy4);border-radius:8px;padding:0.45rem 0.3rem;text-align:center">
+          <div style="font-family:'Exo 2',sans-serif;font-weight:700;font-size:0.88rem;color:#00D4FF">Live</div>
+          <div style="font-size:0.6rem;color:#5A6A99">Alerts</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:0.5rem 0.75rem;margin-bottom:0.85rem;font-size:0.71rem">
+        <div style="display:flex;justify-content:space-between;padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+          <span style="color:#5A6A99">Type</span>
+          <span style="color:#00E5A0;font-weight:700">Invite-Only Indicator</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+          <span style="color:#5A6A99">Timeframes</span>
+          <span style="color:#8899CC;font-weight:600">15M &middot; 30M &middot; 1H &middot; 4H</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:0.2rem 0">
+          <span style="color:#5A6A99">Markets</span>
+          <span style="color:#B0BFDD;font-weight:600">EURUSD &middot; FX Majors</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;color:#FF4D6A;font-family:'Exo 2',sans-serif;font-size:0.76rem;font-weight:700">
+        Open on TradingView <span>&#8599;</span>
+      </div>
+    </a>
 
-    <!-- 01 · Golden Cipher -->
-    <a data-action-data-ext-href="#xau-goldencipher" tabindex="0" role="button" onclick="openStrategyDetail('sym-xau','xau-goldencipher');return false;" style="text-decoration:none;display:block">
-  <div class="result-card-photo" style="cursor:pointer">
-    <div class="bar" style="background:linear-gradient(90deg,#FFB800,#FF8C00)"></div>
-    <div class="result-photo-wrap">
-      <img src="assets/tv_golden_cipher.png" alt="Golden Cipher XAUUSD 15M chart preview" loading="lazy" decoding="async">
-      <div class="photo-strat-badge" style="color:#FFB800">01 · Golden Cipher</div>
-      <div class="verified-badge">✓ TradingView</div>
-    </div>
-    <div class="result-card-body">
-      <div style="display:inline-block;background:rgba(255,184,0,0.12);border:1px solid rgba(255,184,0,0.35);color:#FFB800;font-family:'Exo 2',sans-serif;font-weight:800;font-size:0.6rem;padding:2px 9px;border-radius:20px;letter-spacing:0.04em;margin-bottom:0.55rem">Golden Cipher [AlgoChief]</div>
-      <div class="res-head"><span class="res-pair" style="color:#FFB800">Golden Cipher</span><span class="res-tf">XAUUSD · 15M</span></div>
-      <p style="color:#8899CC;font-size:0.78rem;line-height:1.55;margin:0.25rem 0 0.75rem">Neural composite strategy exclusive to Gold — separate buy/sell models, session filters, fixed risk and a trailing stop.</p>
-      <div class="res-tags"><span class="rtag">Invite-Only Strategy</span><span class="rtag">Neural Composite</span><span class="rtag">XAUUSD</span></div>
-      <div style="display:flex;align-items:center;gap:5px;color:#FFB800;font-family:'Exo 2',sans-serif;font-size:0.75rem;font-weight:700;margin-top:0.8rem">View Default Settings &amp; Report <span>&rarr;</span></div>
-    </div>
-  </div>
-</a>
-
-    <!-- 02 · Trend Algo System -->
-    <a href="https://in.tradingview.com/script/tTA39Bv6-Trend-Algo-System-AlgoChief/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:block">
-  <div class="result-card-photo" style="cursor:pointer">
-    <div class="bar" style="background:linear-gradient(90deg,#FF4D6A,#FF4D6A)"></div>
-    <div class="result-photo-wrap">
-      <img src="assets/tv_trend_algo_system.png" alt="Trend Algo System EURUSD 30M chart preview" loading="lazy" decoding="async">
-      <div class="photo-strat-badge" style="color:#FF4D6A">02 · Trend Algo System</div>
-      <div class="verified-badge">✓ TradingView</div>
-    </div>
-    <div class="result-card-body">
-      <div style="display:inline-block;background:rgba(255,77,106,0.10);border:1px solid rgba(255,77,106,0.32);color:#FF4D6A;font-family:'Exo 2',sans-serif;font-weight:800;font-size:0.6rem;padding:2px 9px;border-radius:20px;letter-spacing:0.04em;margin-bottom:0.55rem">Trend Algo System [AlgoChief]</div>
-      <div class="res-head"><span class="res-pair" style="color:#FF4D6A">Trend Algo System</span><span class="res-tf">EURUSD · 30M</span></div>
-      <p style="color:#8899CC;font-size:0.78rem;line-height:1.55;margin:0.25rem 0 0.75rem">Multi-timeframe trend ribbon with bias validation, volatility gating and structure-based targets — built for systematic trend traders.</p>
-      <div class="res-tags"><span class="rtag">Invite-Only Indicator</span><span class="rtag">Trend Ribbon</span><span class="rtag">Multi-Timeframe</span></div>
-      <div style="display:flex;align-items:center;gap:5px;color:#FF4D6A;font-family:'Exo 2',sans-serif;font-size:0.75rem;font-weight:700;margin-top:0.8rem">Open on TradingView <span>↗</span></div>
-    </div>
-  </div>
-</a>
-
-    <!-- 03 · 1-Minute Scalper -->
-    <a href="https://in.tradingview.com/script/YIX6qCaK-1-Minute-Pure-Price-Action-Scalper-AlgoChief/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:block">
-  <div class="result-card-photo" style="cursor:pointer">
-    <div class="bar" style="background:linear-gradient(90deg,#00E5A0,#00E5A0)"></div>
-    <div class="result-photo-wrap">
-      <img src="assets/tv_price_action_scalper.png" alt="1-Minute Pure Price Action Scalper BTCUSD chart preview" loading="lazy" decoding="async">
-      <div class="photo-strat-badge" style="color:#00E5A0">03 · 1-Minute Scalper</div>
-      <div class="verified-badge">✓ TradingView</div>
-    </div>
-    <div class="result-card-body">
-      <div style="display:inline-block;background:rgba(0,229,160,0.10);border:1px solid rgba(0,229,160,0.32);color:#00E5A0;font-family:'Exo 2',sans-serif;font-weight:800;font-size:0.6rem;padding:2px 9px;border-radius:20px;letter-spacing:0.04em;margin-bottom:0.55rem">1-Minute Pure Price Action Scalper [AlgoChief]</div>
-      <div class="res-head"><span class="res-pair" style="color:#00E5A0">1-Minute Scalper</span><span class="res-tf">BTCUSD · 1M</span></div>
-      <p style="color:#8899CC;font-size:0.78rem;line-height:1.55;margin:0.25rem 0 0.75rem">Pure price-action entries for 1-minute scalping — no lagging oscillators, real-time buy/sell signals that adapt to any market.</p>
-      <div class="res-tags"><span class="rtag">Invite-Only Indicator</span><span class="rtag">Scalping</span><span class="rtag">1M Entries</span></div>
-      <div style="display:flex;align-items:center;gap:5px;color:#00E5A0;font-family:'Exo 2',sans-serif;font-size:0.75rem;font-weight:700;margin-top:0.8rem">Open on TradingView <span>↗</span></div>
-    </div>
-  </div>
-</a>
+    <!-- Overview Card 09: 1-Minute Scalper (TradingView indicator) -->
+    <a href="https://in.tradingview.com/script/YIX6qCaK-1-Minute-Pure-Price-Action-Scalper-AlgoChief/" target="_blank" rel="noopener noreferrer" class="strat-overview-card" id="card-scalper"
+      style="background:var(--navy3);border:1px solid rgba(0,229,160,0.25);border-radius:16px;padding:1.4rem;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;--active-color:#00E5A0;display:block;text-decoration:none"
+      onmouseover="this.style.borderColor='rgba(0,229,160,0.6)';this.style.transform='translateY(-3px)'"
+      onmouseout="this.style.borderColor='rgba(0,229,160,0.25)';this.style.transform='translateY(0)'">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#00E5A0,#00D4FF)"></div>
+      <div style="position:absolute;top:10px;right:12px;background:rgba(0,229,160,0.12);border:1px solid rgba(0,229,160,0.35);color:#00E5A0;font-family:'Exo 2',sans-serif;font-weight:800;font-size:0.62rem;padding:2px 8px;border-radius:20px;letter-spacing:0.04em">Price Action</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.9rem">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(0,229,160,0.12);border:1px solid rgba(0,229,160,0.3);display:flex;align-items:center;justify-content:center;font-family:'Exo 2',sans-serif;font-weight:900;color:#00E5A0;font-size:1rem;flex-shrink:0">09</div>
+        <div>
+          <div style="font-family:'Exo 2',sans-serif;font-weight:800;font-size:1rem;color:#E8EFFF">1-Minute Scalper</div>
+          <div style="font-size:0.72rem;color:#5A6A99">Pure Price Action Entries</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.45rem;margin-bottom:0.8rem">
+        <div style="background:var(--navy4);border-radius:8px;padding:0.45rem 0.3rem;text-align:center">
+          <div style="font-family:'Exo 2',sans-serif;font-weight:700;font-size:0.88rem;color:#00E5A0">1M</div>
+          <div style="font-size:0.6rem;color:#5A6A99">Entries</div>
+        </div>
+        <div style="background:var(--navy4);border-radius:8px;padding:0.45rem 0.3rem;text-align:center">
+          <div style="font-family:'Exo 2',sans-serif;font-weight:700;font-size:0.88rem;color:#FFB800">No-Lag</div>
+          <div style="font-size:0.6rem;color:#5A6A99">Signals</div>
+        </div>
+        <div style="background:var(--navy4);border-radius:8px;padding:0.45rem 0.3rem;text-align:center">
+          <div style="font-family:'Exo 2',sans-serif;font-weight:700;font-size:0.88rem;color:#00D4FF">Live</div>
+          <div style="font-size:0.6rem;color:#5A6A99">Alerts</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:0.5rem 0.75rem;margin-bottom:0.85rem;font-size:0.71rem">
+        <div style="display:flex;justify-content:space-between;padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+          <span style="color:#5A6A99">Type</span>
+          <span style="color:#00E5A0;font-weight:700">Invite-Only Indicator</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+          <span style="color:#5A6A99">Timeframes</span>
+          <span style="color:#8899CC;font-weight:600">1M &middot; 5M &middot; 15M</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:0.2rem 0">
+          <span style="color:#5A6A99">Markets</span>
+          <span style="color:#B0BFDD;font-weight:600">BTCUSD &middot; Crypto &middot; FX</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;color:#00E5A0;font-family:'Exo 2',sans-serif;font-size:0.76rem;font-weight:700">
+        Open on TradingView <span>&#8599;</span>
+      </div>
+    </a>
 
   </div>
-</div>
 
   <!-- STRATEGY SETUPS VIEW (Opens when any strategy card is clicked) -->
   <div id="strategy-setups-view" style="display:none;margin-top:2rem">
@@ -5657,6 +5730,10 @@ a:not([href]), a[role="button"], [data-action-href] {
   transform: translateY(-4px);
   box-shadow: 0 12px 40px rgba(30,143,255,0.12);
 }
+/* Keep every photo card in the XAUUSD grid the same height */
+#sym-xau-list .results-grid-photo > a { height: 100%; }
+#sym-xau-list .results-grid-photo .result-card-photo { height: 100%; display: flex; flex-direction: column; }
+#sym-xau-list .results-grid-photo .result-card-body { flex: 1; }
 a:has(.result-card-photo) {
   display: block;
   text-decoration: none;
@@ -7873,12 +7950,36 @@ a:has(.result-card-photo) {
 
 <div id="sym-xau-list" class="strat-list">
 <div class="container" style="padding-top:2rem;padding-bottom:1rem">
-  <div class="results-grid-photo"><a data-action-data-ext-href="#xau-trendsyncpro" tabindex="0" role="button"  onclick="showStratDetail('sym-xau','xau-trendsyncpro');return false;" style="text-decoration:none;display:block">
+  <div class="results-grid-photo">
+<a data-action-data-ext-href="#xau-goldencipher" tabindex="0" role="button"  onclick="showStratDetail('sym-xau','xau-goldencipher');return false;" style="text-decoration:none;display:block">
+    <div class="result-card-photo" style="cursor:pointer">
+      <div class="bar" style="background:linear-gradient(90deg,#FFB800,#FF8C00)"></div>
+      <div class="result-photo-wrap">
+        <img src="assets/tv_golden_cipher.png" alt="Golden Cipher XAUUSD 15M report" loading="lazy" decoding="async">
+        <div class="photo-strat-badge" style="color:#FFB800">01 · Golden Cipher</div>
+        <div class="verified-badge">✓ TradingView</div>
+      </div>
+      <div class="result-card-body">
+        <div style="display:inline-block;background:rgba(255,184,0,0.12);border:1px solid rgba(255,184,0,0.35);color:#FFB800;font-family:'Exo 2',sans-serif;font-weight:800;font-size:0.6rem;padding:2px 9px;border-radius:20px;letter-spacing:0.04em;margin-bottom:0.5rem">Gold Exclusive</div>
+        <div class="res-head"><span class="res-pair" style="color:#FFB800">Golden Cipher</span><span class="res-tf">XAUUSD · 15M</span></div>
+        <div class="res-pnl up">+$1,822.31 <span style="font-size:0.6em;color:#8899CC;font-weight:600">(+18.22%)</span></div>
+        <div class="res-detail"><span style="color:#00E5A0;font-weight:800">80.48% win rate</span> · Max DD $200.08 (1.76%) · Jan 2026 – Nov 2026</div>
+        <div class="result-mini-stats">
+          <div class="rms"><div class="rms-val" style="color:#00E5A0">80.48%</div><div class="rms-label">Profitable</div></div>
+          <div class="rms"><div class="rms-val" style="color:#FFB800">2.115</div><div class="rms-label">Profit Factor</div></div>
+          <div class="rms"><div class="rms-val" style="color:#E8EFFF">169/210</div><div class="rms-label">Trades</div></div>
+        </div>
+        <div class="res-tags"><span class="rtag">XAUUSD</span><span class="rtag">15 Minutes</span><span class="rtag">Neural Composite</span><span class="rtag" style="background:linear-gradient(90deg,rgba(255,184,0,0.22),rgba(255,140,0,0.16));border:1px solid #FFB800;color:#FFB800;font-weight:800;letter-spacing:0.03em;box-shadow:0 0 10px rgba(255,184,0,0.25)">Capital $10,000</span><span class="rtag" style="background:linear-gradient(90deg,rgba(255,184,0,0.22),rgba(255,140,0,0.16));border:1px solid #FFB800;color:#FFB800;font-weight:800;letter-spacing:0.03em;box-shadow:0 0 10px rgba(255,184,0,0.25)">&#128230; QTY 1 FIXED</span></div>
+        <div style="display:flex;align-items:center;gap:5px;color:#FFB800;font-family:'Exo 2',sans-serif;font-size:0.75rem;font-weight:700;margin-top:0.75rem">View Full Report <span>→</span></div>
+      </div>
+    </div>
+    </a>
+<a data-action-data-ext-href="#xau-trendsyncpro" tabindex="0" role="button"  onclick="showStratDetail('sym-xau','xau-trendsyncpro');return false;" style="text-decoration:none;display:block">
     <div class="result-card-photo" style="cursor:pointer">
       <div class="bar" style="background:linear-gradient(90deg,#00D4FF,#00E5A0)"></div>
       <div class="result-photo-wrap">
         <img src="assets/img_0e6133944622f982.jpg" alt="Trend Sync Pro XAUUSD report" loading="lazy" decoding="async">
-        <div class="photo-strat-badge" style="color:#00D4FF">01 · Trend Sync Pro</div>
+        <div class="photo-strat-badge" style="color:#00D4FF">02 · Trend Sync Pro</div>
         <div class="verified-badge">✓ TradingView</div>
       </div>
       <div class="result-card-body">
@@ -7900,7 +8001,7 @@ a:has(.result-card-photo) {
       <div class="bar" style="background:linear-gradient(90deg,#00D4FF,#00E5A0)"></div>
       <div class="result-photo-wrap">
         <img src="assets/img_20ab354f462734ae.png" loading="lazy" decoding="async">
-        <div class="photo-strat-badge" style="color:#00D4FF">02 · Trend Sync Pro</div>
+        <div class="photo-strat-badge" style="color:#00D4FF">03 · Trend Sync Pro</div>
         <div class="verified-badge">✓ TradingView</div>
       </div>
       <div class="result-card-body">
@@ -7922,7 +8023,7 @@ a:has(.result-card-photo) {
       <div class="bar" style="background:linear-gradient(90deg,#00D4FF,#00E5A0)"></div>
       <div class="result-photo-wrap">
         <img src="assets/img_333d28e9ead16e2a.png" loading="lazy" decoding="async">
-        <div class="photo-strat-badge" style="color:#00D4FF">03 · Trend Sync Pro</div>
+        <div class="photo-strat-badge" style="color:#00D4FF">04 · Trend Sync Pro</div>
         <div class="verified-badge">✓ TradingView</div>
       </div>
       <div class="result-card-body">
@@ -7944,7 +8045,7 @@ a:has(.result-card-photo) {
       <div class="bar" style="background:linear-gradient(90deg,#00D4FF,#00E5A0)"></div>
       <div class="result-photo-wrap">
         <img src="assets/img_e4724a53cf9561a5.png" loading="lazy" decoding="async">
-        <div class="photo-strat-badge" style="color:#00D4FF">04 · Trend Sync Pro</div>
+        <div class="photo-strat-badge" style="color:#00D4FF">05 · Trend Sync Pro</div>
         <div class="verified-badge">✓ TradingView</div>
       </div>
       <div class="result-card-body">
@@ -7966,7 +8067,7 @@ a:has(.result-card-photo) {
       <div class="bar" style="background:linear-gradient(90deg,#00D4FF,#00E5A0)"></div>
       <div class="result-photo-wrap">
         <img src="assets/img_586ce06923c97d6b.png" loading="lazy" decoding="async">
-        <div class="photo-strat-badge" style="color:#00D4FF">05 · Trend Sync Pro</div>
+        <div class="photo-strat-badge" style="color:#00D4FF">06 · Trend Sync Pro</div>
         <div class="verified-badge">✓ TradingView</div>
       </div>
       <div class="result-card-body">
@@ -7988,7 +8089,7 @@ a:has(.result-card-photo) {
       <div class="bar" style="background:linear-gradient(90deg,#00D4FF,#00E5A0)"></div>
       <div class="result-photo-wrap">
         <img src="assets/img_fbb180b59f329766.png" loading="lazy" decoding="async">
-        <div class="photo-strat-badge" style="color:#00D4FF">06 · Trend Sync Pro</div>
+        <div class="photo-strat-badge" style="color:#00D4FF">07 · Trend Sync Pro</div>
         <div class="verified-badge">✓ TradingView</div>
       </div>
       <div class="result-card-body">
@@ -8010,7 +8111,7 @@ a:has(.result-card-photo) {
       <div class="bar" style="background:linear-gradient(90deg,#00D4FF,#00E5A0)"></div>
       <div class="result-photo-wrap">
         <img src="assets/img_71337c92720736c7.png" loading="lazy" decoding="async">
-        <div class="photo-strat-badge" style="color:#00D4FF">07 · Trend Sync Pro</div>
+        <div class="photo-strat-badge" style="color:#00D4FF">08 · Trend Sync Pro</div>
         <div class="verified-badge">✓ TradingView</div>
       </div>
       <div class="result-card-body">
@@ -8032,7 +8133,7 @@ a:has(.result-card-photo) {
       <div class="bar" style="background:linear-gradient(90deg,#FFB800,#FF8C00)"></div>
       <div class="result-photo-wrap">
         <img src="assets/img_5376d48e25ad5a6a.png" loading="lazy" decoding="async">
-        <div class="photo-strat-badge" style="color:#FFB800">08 · Wave Extractor X Strategy</div>
+        <div class="photo-strat-badge" style="color:#FFB800">09 · Wave Extractor X Strategy</div>
         <div class="verified-badge">✓ TradingView</div>
       </div>
       <div class="result-card-body">
@@ -8054,7 +8155,7 @@ a:has(.result-card-photo) {
       <div class="bar" style="background:linear-gradient(90deg,#FFB800,#FF8C00)"></div>
       <div class="result-photo-wrap">
         <img src="assets/img_46f208418db7e248.png" loading="lazy" decoding="async">
-        <div class="photo-strat-badge" style="color:#FFB800">09 · Wave Extractor X Strategy</div>
+        <div class="photo-strat-badge" style="color:#FFB800">10 · Wave Extractor X Strategy</div>
         <div class="verified-badge">✓ TradingView</div>
       </div>
       <div class="result-card-body">
@@ -8076,7 +8177,7 @@ a:has(.result-card-photo) {
       <div class="bar" style="background:linear-gradient(90deg,#00E5A0,#00D4FF)"></div>
       <div class="result-photo-wrap">
         <img src="assets/img_9a6fd3ad8f16aacc.jpg" alt="MatrixPulse Strategy [AlgoChief] XAUUSD report" loading="lazy" decoding="async">
-        <div class="photo-strat-badge" style="color:#00E5A0">10 · MatrixPulse Strategy [AlgoChief]</div>
+        <div class="photo-strat-badge" style="color:#00E5A0">11 · MatrixPulse Strategy [AlgoChief]</div>
         <div class="verified-badge">✓ TradingView</div>
       </div>
       <div class="result-card-body">
@@ -8098,7 +8199,7 @@ a:has(.result-card-photo) {
       <div class="bar" style="background:linear-gradient(90deg,#1E8FFF,#00D4FF)"></div>
       <div class="result-photo-wrap">
         <img src="assets/img_39796c1cce45997a.jpg" alt="TradeEdge Strategy XAUUSD report" loading="lazy" decoding="async">
-        <div class="photo-strat-badge" style="color:#1E8FFF">11 · TradeEdge Strategy</div>
+        <div class="photo-strat-badge" style="color:#1E8FFF">12 · TradeEdge Strategy</div>
         <div class="verified-badge">✓ TradingView</div>
       </div>
       <div class="result-card-body">
@@ -8120,7 +8221,7 @@ a:has(.result-card-photo) {
       <div class="bar" style="background:linear-gradient(90deg,#FF8C00,#FFB800)"></div>
       <div class="result-photo-wrap">
         <img src="assets/img_1159b74a08322557.jpg" alt="Fusion Edge Strategy [AlgoChief] XAUUSD report" loading="lazy" decoding="async">
-        <div class="photo-strat-badge" style="color:#FF8C00">12 · Fusion Edge Strategy [AlgoChief]</div>
+        <div class="photo-strat-badge" style="color:#FF8C00">13 · Fusion Edge Strategy [AlgoChief]</div>
         <div class="verified-badge">✓ TradingView</div>
       </div>
       <div class="result-card-body">
@@ -8137,36 +8238,7 @@ a:has(.result-card-photo) {
         <div style="display:flex;align-items:center;gap:5px;color:#FF8C00;font-family:'Exo 2',sans-serif;font-size:0.75rem;font-weight:700;margin-top:0.75rem">View Full Report <span>→</span></div>
       </div>
     </div>
-    </a></div>
-</div>
-
-<!-- GOLDEN CIPHER — XAUUSD BACKTEST REPORT + CHART -->
-<div class="container" style="padding-top:1.3rem;padding-bottom:0.2rem">
-  <div style="background:var(--navy3);border:1px solid rgba(255,184,0,0.35);border-radius:16px;overflow:hidden;box-shadow:0 8px 36px rgba(255,184,0,0.08)">
-    <div style="background:linear-gradient(90deg,rgba(255,184,0,0.13),rgba(255,140,0,0.05));padding:0.8rem 1.1rem;border-bottom:1px solid rgba(255,184,0,0.25);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span style="font-family:'Exo 2',sans-serif;font-weight:900;font-size:0.9rem;color:#FFB800">GOLDEN CIPHER</span>
-        <span class="rtag" style="border-color:rgba(255,184,0,0.45);color:#FFB800">XAUUSD · 15M</span>
-        <span class="rtag">Neural Composite Strategy</span>
-      </div>
-      <a href="https://in.tradingview.com/script/vDy0nP2A-Golden-Cipher-AlgoChief/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,184,0,0.12);border:1px solid rgba(255,184,0,0.45);color:#FFB800;padding:0.4rem 0.85rem;border-radius:8px;font-family:'Exo 2',sans-serif;font-size:0.75rem;font-weight:800;text-decoration:none">View Full Report on TradingView ↗</a>
-    </div>
-    <div style="padding:1.1rem">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.7rem;margin-bottom:1rem">
-        <div style="background:rgba(0,229,160,0.06);border:1px solid rgba(0,229,160,0.25);border-radius:9px;padding:0.7rem;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-weight:900;font-size:0.9rem;color:#00E5A0">+18.22%</div><div style="font-size:0.62rem;color:#5A6A99;margin-top:2px">Net P&amp;L · $1,822.31</div></div>
-        <div style="background:rgba(255,107,122,0.06);border:1px solid rgba(255,107,122,0.25);border-radius:9px;padding:0.7rem;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-weight:900;font-size:0.9rem;color:#FF6B7A">1.76%</div><div style="font-size:0.62rem;color:#5A6A99;margin-top:2px">Max Drawdown · $200.08</div></div>
-        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);border-radius:9px;padding:0.7rem;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-weight:900;font-size:0.9rem;color:#FFB800">80.48%</div><div style="font-size:0.62rem;color:#5A6A99;margin-top:2px">Win Rate · 169/210</div></div>
-        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);border-radius:9px;padding:0.7rem;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-weight:900;font-size:0.9rem;color:#FFB800">2.115</div><div style="font-size:0.62rem;color:#5A6A99;margin-top:2px">Profit Factor</div></div>
-        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);border-radius:9px;padding:0.7rem;text-align:center"><div style="font-family:'Exo 2',sans-serif;font-weight:900;font-size:0.9rem;color:#FFB800">210</div><div style="font-size:0.62rem;color:#5A6A99;margin-top:2px">Total Trades</div></div>
-      </div>
-      <img src="assets/tv_golden_cipher_report_full.png" alt="Golden Cipher full-period equity curve — XAUUSD 15M strategy report" loading="lazy" decoding="async" style="width:100%;display:block;border-radius:10px;border:1px solid rgba(255,184,0,0.22)">
-      <div style="text-align:center;color:#5A6A99;font-size:0.72rem;font-style:italic;margin-top:0.6rem">Golden Cipher equity curve — full tested period (Jan – Nov 2026) · TradingView Strategy Report · XAUUSD · 15 Minutes</div>
-      <img src="assets/tv_golden_cipher.png" alt="Golden Cipher XAUUSD 15M strategy chart with buy and sell markers" loading="lazy" decoding="async" style="width:100%;display:block;border-radius:10px;border:1px solid rgba(255,184,0,0.22);margin-top:1rem">
-      <div style="text-align:center;color:#5A6A99;font-size:0.72rem;font-style:italic;margin-top:0.6rem">Strategy chart — buy / sell signals plotted on XAUUSD · 15 Minutes</div>
-      <div style="margin-top:1rem;padding:0.85rem 1rem;background:rgba(255,184,0,0.06);border:1px solid rgba(255,184,0,0.2);border-radius:10px;color:#8899CC;font-size:0.76rem;line-height:1.6">
-        <strong style="color:#FFB800">Backtest config:</strong> $10,000 initial capital · 1 unit fixed order size · SL 400 / TP 250 pips · trailing stop 160 → 16 pips · commission $0.025/order · slippage 2 ticks · verified period Jan 2026 – Nov 2026. <a href="https://in.tradingview.com/script/vDy0nP2A-Golden-Cipher-AlgoChief/" target="_blank" rel="noopener noreferrer" style="color:#FFB800;font-weight:700">Open full report ↗</a>
-      </div>
-    </div>
+    </a>
   </div>
 </div>
 
@@ -8180,7 +8252,7 @@ a:has(.result-card-photo) {
         <th style="text-align:left;padding:0.8rem 0.9rem;color:#00D4FF;font-family:'Exo 2',sans-serif">Timeframe</th>
         <th style="text-align:left;padding:0.8rem 0.9rem;color:#00E5A0;font-family:'Exo 2',sans-serif">Profit Factor</th><th style="text-align:left;padding:0.8rem 0.9rem;color:#00D4FF;font-family:'Exo 2',sans-serif">Key Setting</th>
       </tr></thead>
-      <tbody><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">15 Minutes</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">3.281</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 7 · Buffer 6 · Session 09:16–14:30 · Qty 1</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">1 Hour</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">2.034</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 5 · Session 09:16–16:30 · Date: 24 Oct 2025 · Capital $5K · Qty 1</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">1 Hour (Setup 1)</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">2.544</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 11 · Buffer 19 · Session ON</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">15 Min (Setup 2)</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">2.357</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 11 · Buffer 19 · Session ON</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">5 Min (Setup 3)</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">1.868</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 11 · Buffer 19 · Session ON</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">1 Min (Setup 4)</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">100% Win</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 16 · Buffer 15 · Session ON</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">5 Min (Setup 5)</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">3.743</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 9 · Buffer 5 · Session ON 06:30–23:30</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Wave Extractor X</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">15 Minutes</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">1.613</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#FFB800">Default · Asia/Tokyo · Date Filter 2026-01-01 · Qty 1</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Wave Extractor X</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">45 Minutes</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">1.992</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#FFB800">Default · Asia/Tokyo · Date Filter 2026-01-01 · Qty 1</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">MatrixPulse</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">45 Minutes</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">1.361</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0">Default settings</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">TradeEdge</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">4 Hours</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">1.328</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#1E8FFF">Trade Frequency 8</td></tr><tr><td style="padding:0.7rem 0.9rem;color:#E8EFFF;font-weight:600">Fusion Edge</td><td style="padding:0.7rem 0.9rem;color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;color:#8899CC">15 Minutes</td><td style="padding:0.7rem 0.9rem;color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">1.375</td><td style="padding:0.7rem 0.9rem;color:#FF8C00">Trade Frequency 5</td></tr></tbody>
+      <tbody><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#FFB800;font-weight:700">Golden Cipher</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">15 Minutes</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">2.115</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#FFB800">Neural Composite · SL 400 / TP 250 · Qty 1</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">15 Minutes</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">3.281</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 7 · Buffer 6 · Session 09:16–14:30 · Qty 1</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">1 Hour</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">2.034</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 5 · Session 09:16–16:30 · Date: 24 Oct 2025 · Capital $5K · Qty 1</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">1 Hour (Setup 1)</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">2.544</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 11 · Buffer 19 · Session ON</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">15 Min (Setup 2)</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">2.357</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 11 · Buffer 19 · Session ON</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">5 Min (Setup 3)</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">1.868</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 11 · Buffer 19 · Session ON</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">1 Min (Setup 4)</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">100% Win</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 16 · Buffer 15 · Session ON</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Trend Sync Pro</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">5 Min (Setup 5)</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">3.743</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00D4FF">Freq 9 · Buffer 5 · Session ON 06:30–23:30</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Wave Extractor X</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">15 Minutes</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">1.613</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#FFB800">Default · Asia/Tokyo · Date Filter 2026-01-01 · Qty 1</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">Wave Extractor X</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">45 Minutes</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">1.992</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#FFB800">Default · Asia/Tokyo · Date Filter 2026-01-01 · Qty 1</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">MatrixPulse</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">45 Minutes</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">1.361</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0">Default settings</td></tr><tr><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#E8EFFF;font-weight:600">TradeEdge</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#8899CC">4 Hours</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">1.328</td><td style="padding:0.7rem 0.9rem;border-bottom:1px solid var(--border);color:#1E8FFF">Trade Frequency 8</td></tr><tr><td style="padding:0.7rem 0.9rem;color:#E8EFFF;font-weight:600">Fusion Edge</td><td style="padding:0.7rem 0.9rem;color:#8899CC">XAUUSD</td><td style="padding:0.7rem 0.9rem;color:#8899CC">15 Minutes</td><td style="padding:0.7rem 0.9rem;color:#00E5A0;font-weight:900;background:rgba(0,229,160,0.07)">1.375</td><td style="padding:0.7rem 0.9rem;color:#FF8C00">Trade Frequency 5</td></tr></tbody>
     </table>
   </div>
   <div style="background:rgba(0,229,160,0.06);border:1px solid rgba(0,229,160,0.2);border-radius:12px;padding:1rem;margin-top:1.2rem;color:#8899CC;font-size:0.8rem;line-height:1.6">
